@@ -45,6 +45,9 @@ body.editing .post-actions{display:flex}
 .cmt-box{display:flex;gap:8px;padding:10px 14px;background:#f9f9f9}
 .cmt-box input{flex:1;padding:8px;border:1px solid #ccc;border-radius:20px;font-size:14px}
 .cmt-box button{background:#1a4fc0;color:#fff;border:0;padding:8px 14px;border-radius:20px;cursor:pointer}
+.audio-row{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid #eee;background:#fff}
+.audio-row button{background:#eef3ff;color:#1a4fc0;border:1px solid #d5e1ff;padding:8px 12px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:bold}
+.audio-row button.stop-audio{background:#f3f3f3;color:#444;border-color:#ddd}
 .plus-btn{width:100%;height:52px;border-radius:10px;background:#1a4fc0;color:#fff;border:0;font-size:22px;cursor:pointer;display:block;margin:10px auto}
 body.locked .plus-btn{display:none}
 .admin-stats{display:none;text-align:center;background:#eef3ff;border:1px solid #c5d6ff;padding:10px;border-radius:10px;font-size:14px;font-weight:bold;color:#1a4fc0;margin:10px auto;line-height:1.8}
@@ -169,17 +172,51 @@ function loadLocalPosts(){
 function createPost(data){
   let d=data||{text:"",photo:"",date:"📅 "+nowStr(),likes:0,liked:false,cmts:[]};
   let div=document.createElement('div'); div.className='post';
-  div.innerHTML='<div class="new" contenteditable="true"></div><div class="post-date"></div><div class="post-photo"></div><input type="file" accept="image/*" hidden class="post-file"><div class="like-row"><button class="like-btn" onclick="likeThis(this)">👍 Like</button><span class="like-count" data-n="0">0</span></div><div class="cmt-list"></div><div class="cmt-box"><input placeholder="Comment..."><button onclick="addCmt(this)">➤</button></div><div class="post-actions"><button onclick="pickPostPhoto(this)">📷 Add Photo</button><button onclick="removePostPhoto(this)">Delete Photo</button><button onclick="submitPost(this)">Submit Post</button><button class="del-post" onclick="deletePost(this)">Delete Post</button></div>';
+  div.innerHTML='<div class="new" contenteditable="true"></div><div class="post-date"></div><div class="post-photo"></div><input type="file" accept="image/*" hidden class="post-file"><div class="like-row"><button class="like-btn" onclick="likeThis(this)">👍 Like</button><span class="like-count" data-n="0">0</span></div><div class="cmt-list"></div><div class="cmt-box"><input placeholder="Comment..."><button onclick="addCmt(this)">➤</button></div><div class="audio-row"><button type="button" onclick="speakPost(this)">🔊 ಬರಹ ಕೇಳಿ</button><button type="button" onclick="pausePostAudio()">⏸ Pause / Resume</button><button type="button" class="stop-audio" onclick="stopPostAudio()">⏹ Stop</button></div><div class="post-actions"><button onclick="pickPostPhoto(this)">📷 Add Photo</button><button onclick="removePostPhoto(this)">Delete Photo</button><button onclick="submitPost(this)">Submit Post</button><button class="del-post" onclick="deletePost(this)">Delete Post</button></div>';
   div.querySelector('.new').innerHTML=d.text; div.querySelector('.post-date').textContent=d.date;
   if(d.photo){let im=document.createElement('img'); im.src=d.photo; div.querySelector('.post-photo').appendChild(im);}
   let lb=div.querySelector('.like-btn'); if(d.liked) lb.classList.add('liked');
   let lc=div.querySelector('.like-count'); lc.dataset.n=d.likes; lc.textContent=d.likes;
-  let cl=div.querySelector('.cmt-list'); d.cmts.forEach(t=>{let x=document.createElement('div'); x.textContent=t; cl.appendChild(x);});
+  let cl=div.querySelector('.cmt-list'); (d.cmts||[]).forEach(t=>{let x=document.createElement('div'); x.textContent=t; cl.appendChild(x);});
   div.querySelector('.new').addEventListener('input',savePosts);
   div.querySelector('.post-file').onchange=function(e){compressImage(e.target.files[0],function(url){let box=div.querySelector('.post-photo'); box.innerHTML=""; let im=document.createElement('img'); im.src=url; box.appendChild(im); savePosts();});};
   document.getElementById('posts').appendChild(div);
   return div;
 }
+
+/* Kannada text-to-speech: reads the text of the selected post only. */
+function speakPost(btn){
+  if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
+    alert("ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ Audio ಓದುವ ಸೌಲಭ್ಯ ಲಭ್ಯವಿಲ್ಲ. Chrome ಅಥವಾ Edge ಬಳಸಿ ನೋಡಿ.");
+    return;
+  }
+  let post=btn.closest('.post');
+  let text=(post.querySelector('.new')?.innerText||"").trim();
+  if(!text){alert("ಈ ಪೋಸ್ಟ್‌ನಲ್ಲಿ ಓದಲು ಬರಹ ಇಲ್ಲ.");return;}
+  window.speechSynthesis.cancel();
+  let utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang='kn-IN';
+  utterance.rate=0.9;
+  utterance.pitch=1;
+  let voices=window.speechSynthesis.getVoices();
+  let kannadaVoice=voices.find(v=>v.lang && v.lang.toLowerCase().startsWith('kn'));
+  if(kannadaVoice) utterance.voice=kannadaVoice;
+  window.speechSynthesis.speak(utterance);
+}
+function pausePostAudio(){
+  if(!('speechSynthesis' in window)) return;
+  if(window.speechSynthesis.speaking && !window.speechSynthesis.paused){
+    window.speechSynthesis.pause();
+  }else if(window.speechSynthesis.paused){
+    window.speechSynthesis.resume();
+  }else{
+    alert("ಮೊದಲು 'ಬರಹ ಕೇಳಿ' ಆಯ್ಕೆ ಒತ್ತಿ.");
+  }
+}
+function stopPostAudio(){
+  if('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
 function deletePost(btn){
   if(!isEditing){openAdmin();return;}
   if(!confirm("Delete Post ಮಾಡಲಾ?"))return; btn.closest('.post').remove(); savePosts();
