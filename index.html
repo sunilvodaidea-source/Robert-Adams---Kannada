@@ -2,457 +2,280 @@
 <html lang="kn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ಶ್ರೀ ರಮಣ ಮಹರ್ಷಿ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ರಾಬರ್ಟ್ ಆಡಮ್ಸ್</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0A2A5E;color:#fff;font-family:Arial;text-align:center;overflow-x:hidden}
-header{background:#0A2A5E;padding:14px 25px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #C9A227;position:sticky;top:0;z-index:50}
-header b{color:#FFD700;font-size:19px;cursor:pointer}nav{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
-.nav-btn{background:transparent;border:none;color:#FFD700;font-size:15px;cursor:pointer;padding:10px 11px;border-radius:8px}
-.nav-btn:hover{background:#143A7A}
-.hero{position:relative;padding:45px 20px 10px;text-align:center}
-.hero .star{font-size:42px}.hero h1{font-size:52px;margin:12px 0 5px}.hero p{font-size:17px;margin:8px 0 20px}
-.corner-photo-wrap{position:absolute;top:35px;right:20px;width:165px;height:210px;border:2px solid #C9A227;border-radius:10px;overflow:hidden;background:#143A7A;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center}
-.corner-photo-wrap img{width:100%;height:100%;object-fit:cover;display:none;position:absolute;inset:0}
-.corner-photo-empty{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#F5D67A;font-size:15px;text-align:center;padding:10px;line-height:1.5}
-.corner-del{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);background:#ff4444;color:#fff;border:none;padding:6px 12px;border-radius:15px;font-size:12px;font-weight:bold;cursor:pointer;display:none;z-index:20}
-body.editing .corner-del{display:block}
-.editor{padding:28px 20px 30px;text-align:center}
-.pill{color:#F5D67A;border:1.5px solid #F5D67A;display:inline-block;padding:4px 20px;border-radius:50%;font-size:16px;margin:0}
-.editor h2{font-size:27px;margin:18px 0 10px;line-height:1.5}.editor p{font-size:16px;margin:0}
-footer{padding:14px;font-size:15px}
-#full-page{position:fixed;inset:0;width:100%;height:100vh;background:#0A2A5E;z-index:100;display:none;flex-direction:column;overflow-y:auto}
-#full-page.open{display:flex}
-.full-top{background:#0A2A5E;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #C9A227;position:sticky;top:0;gap:8px}
-.full-top b{color:#FFD700;font-size:19px}.back-btn{background:#E8D9A8;color:#000;border:none;padding:9px 18px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:15px}
-.edit-inside-btn{background:#FFD700;color:#000;border:none;padding:9px 16px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:15px}
-.full-title{text-align:center;padding:25px 20px 5px}.full-title h1{font-size:32px;margin:0;outline:none}.full-title p{color:#F5D67A;font-size:16px}
-.sheet-photo-wrap{margin:18px 20px 0;border:0;border-radius:8px;background:transparent;overflow:hidden}
-.sheet-photo-wrap img{width:100%;height:auto;max-height:420px;object-fit:contain;display:none;background:transparent;cursor:pointer}
-.sheet-photo-empty{display:none!important;height:0!important;background:transparent!important}
-.sheet-photo-btns{padding:18px 10px;background:#0E2F66;text-align:center}
-.sheet-photo-btn{background:#FFD700;color:#000;border:none;padding:12px 20px;border-radius:20px;font-weight:bold;font-size:16px;cursor:pointer;margin:4px}
-.del-photo-btn{background:#ff4444!important;color:#fff!important}
-.type-hint-btn{display:block;width:calc(100% - 40px);background:#fff;color:#0A2A5E;border:none;padding:14px 20px;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer;margin:15px 20px 0;text-align:center}
-.full-edit{margin:10px 20px 20px;border:1px dashed #C9A227;border-radius:8px;padding:22px;font-size:20px;line-height:1.9;background:#0A2A5E;outline:none;text-align:left;min-height:320px;cursor:text;color:#fff}
-.full-edit *{color:#fff!important;background:transparent!important}
-.full-edit:empty:before{content:"Click here to write...";color:#9AB0D6}
-.full-save{text-align:center;padding:0 0 25px}.save-btn{background:gold;color:#000;padding:12px 30px;border:none;border-radius:20px;font-weight:bold;font-size:17px;cursor:pointer}
-#edit-bar{display:none;background:gold;color:#000;padding:10px;position:fixed;top:0;left:0;right:0;z-index:300;font-weight:bold;text-align:center}
-#edit-indicator{display:none;background:#ff4444;color:#fff;font-size:12px;padding:4px 10px;border-radius:12px;margin-left:8px}
-#float-save{display:none;position:fixed;bottom:20px;right:20px;background:gold;color:#000;padding:14px 22px;border:none;border-radius:30px;font-weight:bold;font-size:17px;cursor:pointer;z-index:310}
-#idle-info{font-size:13px;font-weight:normal}
-[data-edit]{outline:none!important}
-.editing [data-edit]{outline:1px dotted rgba(255,215,0,.35)!important}
-.editing [data-edit]:hover,.editing [data-edit]:focus{outline:1px dashed gold!important;cursor:text;background:rgba(255,215,0,.12)}
-.editing button,.editing a{cursor:text}
-.contact-box{margin:0;border:none;border-radius:0;background:transparent;padding:0;text-align:center;max-width:none;width:100%}
-.contact-box h3{color:#F5D67A;margin:0;padding:14px 10px;font-size:19px;border-top:1px solid #C9A227;border-bottom:1px solid #C9A227}
-.wa-btn{display:block;background:#25D366;color:#fff!important;text-decoration:none;padding:16px;border-radius:0;font-weight:bold;font-size:21px;margin:0;text-align:center;white-space:normal;line-height:1.4}
-.contact-sub{color:#F5D67A;margin:0;padding:14px 10px;font-size:16px;border-bottom:1px solid #C9A227}
-.web-link{display:block;background:transparent;border:none;border-bottom:1px solid #C9A227;color:#F5D67A!important;text-decoration:none;padding:14px 10px;border-radius:0;margin:0;font-size:17px;word-break:break-all;text-align:center}
-.mail-box{background:transparent;border:none;border-bottom:1px solid #C9A227;border-radius:0;padding:16px 10px 18px;margin:0}
-.mail-box a{color:#FFD700;font-weight:bold;word-break:break-all}
-.gmail-btn{display:inline-block;background:#FFD700;color:#000!important;text-decoration:none;padding:13px 28px;border-radius:25px;font-weight:bold;font-size:18px;margin-top:12px;white-space:normal;line-height:1.4}
-.site-pill{display:inline-block;background:transparent;color:#fff!important;text-decoration:none;border:1.5px solid #fff;padding:10px 22px;border-radius:25px;font-size:16px;margin-top:14px}
-.edit-link-input{display:none!important;width:100%;background:#fff;color:#000;border:none;padding:10px;border-radius:8px;margin:6px 0;font-size:14px}
-.edit-link-label{display:none!important;font-size:13px;color:#F5D67A;text-align:left;margin:8px 0 2px}
-body.editing .edit-link-input{display:block!important}
-body.editing .edit-link-label{display:block!important}
-body.editing #edit-indicator{display:inline-block!important}
-#posts-area{display:none;margin:10px 20px 20px;text-align:left}
-.post-box{border:1px solid #C9A227;border-radius:10px;overflow:hidden;margin:0 0 20px;background:#0A2A5E}
-.post-box img.post-img{width:100%;max-height:420px;object-fit:contain;display:none;background:#000}
-.post-box .post-btns{text-align:center;padding:12px;background:#0E2F66}
-.post-box .post-text{padding:18px;font-size:19px;line-height:1.9;outline:none;min-height:100px;color:#fff;background:#0A2A5E}
-.post-box .post-text *{color:#fff!important;background:transparent!important}
-.post-box .post-text:empty:before{content:"Write here...";color:#9AB0D6}
-.post-date{padding:0 18px 16px;color:#F5D67A;font-size:14px;text-align:right}
-.like-bar{display:flex;gap:10px;align-items:center;padding:12px 18px;border-top:1px solid #C9A227;background:#0E2F66;flex-wrap:wrap}
-.like-btn{background:#FFD700;color:#000;border:none;padding:9px 18px;border-radius:20px;font-weight:bold;font-size:15px;cursor:pointer}
-.like-btn.liked{background:#ff5a5a;color:#fff}
-.like-count{color:#F5D67A;font-size:15px;font-weight:bold}
-.comment-btn{background:transparent;color:#FFD700;border:1.5px solid #FFD700;padding:9px 18px;border-radius:20px;font-weight:bold;font-size:15px;cursor:pointer}
-.audio-btn{background:#FFD700;color:#000;border:none;padding:9px 18px;border-radius:20px;font-weight:bold;font-size:15px;cursor:pointer}
-.audio-stop-btn{background:transparent;color:#FFD700;border:1.5px solid #FFD700;padding:9px 14px;border-radius:20px;font-weight:bold;font-size:15px;cursor:pointer}
-.audio-status{color:#F5D67A;font-size:13px;width:100%;padding-left:4px}
-
-.comment-area{padding:12px 18px 16px;background:#0A2A5E;border-top:1px solid #C9A227}
-.comment-list{margin:0 0 10px;display:flex;flex-direction:column;gap:8px}
-.comment-item{background:#143A7A;padding:10px 12px;border-radius:8px;font-size:15px;line-height:1.5;word-break:break-word}
-.comment-item small{display:block;color:#F5D67A;font-size:12px;margin-top:4px}
-.comment-row{display:flex;gap:8px}
-.comment-input{flex:1;background:#fff;color:#000;border:none;padding:11px 12px;border-radius:20px;font-size:15px;outline:none;min-width:0}
-.comment-post-btn{background:#FFD700;color:#000;border:none;padding:11px 18px;border-radius:20px;font-weight:bold;font-size:15px;cursor:pointer;white-space:nowrap}
-.add-post-btn{display:none;width:calc(100% - 40px);margin:0 20px 15px;background:#FFD700;color:#000;border:none;padding:13px;border-radius:20px;font-weight:bold;font-size:16px;cursor:pointer}
-.add-post-btn-bottom{display:none;width:calc(100% - 40px);margin:10px 20px 10px;background:#FFD700;color:#000;border:none;padding:15px;border-radius:20px;font-weight:bold;font-size:17px;cursor:pointer}
-.del-post-btn{background:#ff4444;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-size:13px;cursor:pointer;display:none}
-body.editing .del-post-btn{display:inline-block}
-.del-post-photo-btn{background:#ff4444;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-size:13px;cursor:pointer;display:none}
-body.editing .del-post-photo-btn{display:inline-block}
-@media(max-width:600px){
-  header{flex-direction:column;gap:8px}
-  .hero{padding-top:15px}
-  .hero h1{font-size:32px;line-height:1.4;padding:0 10px}
-  .corner-photo-wrap{
-    position:static !important;
-    top:auto;right:auto;
-    margin:0 auto 18px auto;
-    width:135px;height:170px;
-    flex-shrink:0;
-  }
-  .editor h2{font-size:20px;line-height:1.6}
-  .full-title h1{font-size:26px}
-  .comment-row{flex-direction:column}
-  .comment-post-btn{width:100%}
-}
-
-/* --- Robert Adams-inspired single-page layout --- */
-:root{--page-bg:#fff;--ink:#202122;--line:#dedede;--blue:#1a4fc0;--gold:#f9e8a8}
-body{background:var(--page-bg)!important;color:var(--ink)!important}
-header{position:sticky;top:0;z-index:500;background:#f5f5f5!important;color:#202122!important;border-bottom:1px solid #ddd;padding:10px 16px;min-height:48px}
-header b{font-size:18px;color:#202122}
-header nav{margin-left:auto}
-header nav .nav-btn{display:none!important}
-header nav .nav-btn:last-child{display:inline-block!important;background:#1a4fc0!important;color:#fff!important;border:0!important;border-radius:20px!important;padding:7px 13px!important}
-#single-layout{display:grid;grid-template-columns:220px minmax(0,1fr) 290px;gap:14px;max-width:1360px;margin:0 auto;padding:12px 8px;align-items:start}
-#single-left{width:100%;border:1px solid #ddd;background:#f9f9f9;padding:14px 8px;text-align:center;line-height:1.8;font-size:14px}
-#single-center{min-width:0}
-#home{margin:0 0 12px;background:#fff}
-.hero{padding:10px 12px 14px!important;text-align:center!important}
-.hero .star{font-size:28px!important;color:#c9a227}
-.hero h1{font-size:30px!important;color:#202122!important;margin:6px 0!important}
-.hero p{font-size:16px!important;color:#555!important;margin:4px 0 8px!important}
-#full-page{position:static!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;background:#fff!important;color:#202122!important;z-index:auto!important;display:block!important;overflow:visible!important;padding:0!important}
-#full-page.open{display:block!important}
-.full-top,.full-title,.full-save,.editor,footer{display:none!important}
-#posts-area{display:block!important;margin:0!important;text-align:left!important}
-.post-box{background:#fff!important;border:1px solid #ddd!important;border-radius:4px!important;margin:0 0 18px!important;padding:0!important;overflow:hidden}
-.post-text{background:#fff!important;color:#202122!important;padding:15px!important;min-height:65px;font-size:17px!important;line-height:1.9!important;outline:none}
-.post-date{color:#666!important;padding:5px 14px!important;font-size:12px!important}
-.post-img{max-width:100%;max-height:500px;object-fit:contain;background:#f7f7f7}
-.like-bar{display:flex!important;gap:8px;flex-wrap:wrap;padding:10px 12px!important;border-top:1px solid #eee!important;background:#fff!important}
-.like-btn,.comment-btn,.audio-btn,.audio-stop-btn{border-radius:20px!important;padding:8px 11px!important;font-size:13px!important}
-.comment-area{background:#fafafa!important;padding:10px 12px!important}
-.comment-item{background:#f1f3f5!important;color:#202122!important}
-.comment-item small{color:#666!important}
-.comment-input{border:1px solid #ccc!important}
-.comment-post-btn{background:#1a4fc0!important;color:#fff!important}
-.post-btns{display:none!important;padding:8px 12px}
-body.editing .post-btns{display:block!important}
-.add-post-btn,.add-post-btn-bottom{display:none!important;width:100%!important;margin:10px 0!important;background:#1a4fc0!important;color:#fff!important;border-radius:10px!important}
-body.editing .add-post-btn,body.editing .add-post-btn-bottom{display:block!important}
-#single-right{width:100%;border:1px solid #ddd;background:#fff}
-#single-right .r-head{background:#f9e8a8;color:#202122;text-align:center;padding:9px;font-weight:bold}
-#single-right .photo-box{height:270px;background:#ededed;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#single-right .photo-box .corner-photo-wrap{position:relative!important;inset:auto!important;width:100%!important;height:270px!important;border:0!important;border-radius:0!important;background:#ededed!important;margin:0!important}
-#single-right .photo-box .corner-photo-wrap img{display:block!important;width:100%;height:100%;object-fit:contain!important}
-#single-right .r-table{width:100%;border-collapse:collapse;font-size:13.5px}
-#single-right .r-table td{padding:8px;vertical-align:top}
-#edit-bar{position:sticky!important;top:48px!important;z-index:450!important}
-#float-save{z-index:460!important}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#202122}
+.topbar{display:flex;justify-content:flex-end;padding:10px 14px;background:#f5f5f5;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:100}
+.topbar button{background:#1a4fc0;color:white;border:0;padding:7px 12px;cursor:pointer;border-radius:20px}
+.topbar button.unlocked{background:#0a7a3d}
+.main{display:flex;max-width:1360px;margin:auto;gap:14px;padding:12px 8px;align-items:flex-start}
+.left{width:220px;flex-shrink:0;font-size:14px;line-height:1.8;text-align:center;display:flex;flex-direction:column;gap:10px}
+.center{flex:1;min-width:0}.center h2{font-size:28px;margin:0 0 14px;color:#000;border:0}
+.right{width:290px;flex-shrink:0;border:1px solid #ddd;height:fit-content}
+.r-head{text-align:center;padding:9px;font-weight:bold;font-size:15px;background:#f9e8a8}
+.photo-box{background:#ededed;height:270px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;position:relative}
+.photo-box img{width:100%;height:100%;object-fit:cover;display:none}
+.photo-box.has-photo img{display:block}
+.photo-box .add-txt{font-size:28px;color:#888}
+.photo-box.has-photo .add-txt{display:none}
+.r-table{width:100%;font-size:13.5px;border-collapse:collapse}.r-table td{padding:8px;vertical-align:top}
+.editor-box{border:1px solid #ddd;padding:12px 4px;background:#f9f9f9;text-align:center}
+.my-photo-box{width:110px;height:110px;margin:10px auto 0;border-radius:50%;background:#e8e8e8;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;position:relative}
+.my-photo-box img{width:100%;height:100%;object-fit:cover;display:none}
+.my-photo-box.has-photo img{display:block}
+.my-photo-box .add-txt{font-size:28px;color:#888}
+.my-photo-box.has-photo .add-txt{display:none}
+.new{border:1px dashed #aaa;padding:14px;min-height:100px;font-size:17px;line-height:1.9;outline:none}
+.new:empty:before{content:"ಇಲ್ಲಿ ಬರೆಯಿರಿ...";color:#999}
+.post{border:1px solid #ddd;margin-bottom:20px;padding:0;background:#fff;max-height:600px;overflow-y:auto}
+.post .new{border:0;border-bottom:1px solid #eee}
+.post-date{font-size:12.5px;color:#666;padding:6px 14px 2px}
+.post-photo img{width:100%;display:block;max-height:500px;object-fit:cover}
+.post-photo:empty{display:none}
+.post-actions{display:none;padding:10px 14px;gap:8px;flex-wrap:nowrap;overflow-x:auto;border-top:1px solid #eee;background:#fff}
+body.editing .post-actions{display:flex}
+.post-actions button{white-space:nowrap;background:#f0f2f5;border:0;padding:8px 12px;border-radius:20px;cursor:pointer;font-size:13px;color:#1a4fc0;font-weight:bold;flex:1}
+.post-actions button.del-post{background:#ff3b30;color:#fff}
+.like-row{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid #eee}
+.like-btn{background:#f0f2f5;border:0;padding:7px 14px;border-radius:20px;cursor:pointer;font-size:14px}
+.like-btn.liked{background:#dbeafe;color:#1a4fc0;font-weight:bold}
+.cmt-list{padding:10px 14px;font-size:14px;line-height:1.7}
+.cmt-list div{padding:6px 0;border-bottom:1px solid #f0f0f0}
+.cmt-box{display:flex;gap:8px;padding:10px 14px;background:#f9f9f9}
+.cmt-box input{flex:1;padding:8px;border:1px solid #ccc;border-radius:20px;font-size:14px}
+.cmt-box button{background:#1a4fc0;color:#fff;border:0;padding:8px 14px;border-radius:20px;cursor:pointer}
+.audio-row{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid #eee;background:#fff}
+.audio-row button{background:#eef3ff;color:#1a4fc0;border:1px solid #d5e1ff;padding:8px 12px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:bold}
+.audio-row button.stop-audio{background:#f3f3f3;color:#444;border-color:#ddd}
+.plus-btn{width:100%;height:52px;border-radius:10px;background:#1a4fc0;color:#fff;border:0;font-size:22px;cursor:pointer;display:block;margin:10px auto}
+body.locked .plus-btn{display:none}
+.admin-stats{display:none;text-align:center;background:#eef3ff;border:1px solid #c5d6ff;padding:10px;border-radius:10px;font-size:14px;font-weight:bold;color:#1a4fc0;margin:10px auto;line-height:1.8}
+body.editing .admin-stats{display:block}
+.dup-btn{display:none;width:100%;padding:10px;background:#ff9800;color:#fff;border:0;border-radius:10px;font-weight:bold;cursor:pointer;margin:5px auto;font-size:14px}
+body.editing .dup-btn{display:block}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:999;align-items:center;justify-content:center}
+.modal.open{display:flex}
+.modal-box{background:#fff;width:90%;max-width:420px;padding:20px;border-radius:12px;text-align:center}
+.modal-box input{width:100%;padding:12px;border:1px solid #1a4fc0;border-radius:8px;font-size:16px;outline:none;margin:10px 0 18px}
+.modal-btns{display:flex;justify-content:flex-end;gap:10px}
+.modal-btns button{padding:9px 18px;border-radius:8px;border:0;cursor:pointer;font-size:15px}
+.btn-ok{background:#1a4fc0;color:#fff}
+.btn-cancel{background:#eee;color:#000}
+#posts{max-height:calc(100vh - 110px);overflow-y:auto;padding-right:4px}
 @media(max-width:800px){
- #single-layout{grid-template-columns:minmax(0,1fr);gap:10px;padding:8px 10px}
- #single-left{order:3}
- #single-center{order:1}
- #single-right{order:2;max-width:100%}
- #single-right .photo-box{height:220px}
- #single-right .photo-box .corner-photo-wrap{height:220px!important}
- .hero h1{font-size:25px!important}
- .post-text{font-size:16px!important}
- header{padding:8px 12px!important}
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:101}
+  .main{flex-direction:column;padding-top:var(--m-head,100px)}
+  .left,.right{width:100%}
+  .center{width:100%}
+  .center h2{position:fixed;top:var(--m-top,44px);left:0;right:0;z-index:100;background:#fff;margin:0;padding:12px 12px 10px;font-size:22px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+  #posts{max-height:none;overflow:visible;padding-right:0}
+  .post{max-height:none;overflow:visible}
 }
-
-
-/* Soft pastel colors for the red and yellow action buttons */
-.like-btn,.audio-btn,.sheet-photo-btn,.edit-inside-btn,.gmail-btn{background:#fff4c7!important;color:#594719!important;border:1px solid #f0dfa0!important}
-.like-btn.liked,.del-photo-btn,.del-post-btn,.del-post-photo-btn,.corner-del,#delContactBtn{background:#fde2e2!important;color:#8b3434!important;border:1px solid #f3c3c3!important}
-.like-btn:hover,.audio-btn:hover,.sheet-photo-btn:hover,.edit-inside-btn:hover{filter:brightness(.98)}
-
-
-/* Admin-only authoring and photo controls */
-#photoWrap .sheet-photo-btns,
-#typeBtn,
-body:not(.editing) .full-edit:empty {
-  display: none !important;
-}
-body.editing #photoWrap .sheet-photo-btns,
-body.editing #typeBtn {
-  display: block !important;
-}
-body:not(.editing) .full-edit {
-  cursor: default !important;
-  outline: none !important;
-}
-
 </style>
 </head>
-<body>
-<header><b><span data-edit onclick="goHome()">✦ ಶ್ರೀ ರಮಣ ಮಹರ್ಷಿ</span></b><nav>
-<button class="nav-btn" type="button" onclick="navGo('home')"><span data-edit>ಮುಖಪುಟ</span></button>
-<button class="nav-btn" type="button" onclick="navGo('nimma')"><span data-edit>ನಿಮ್ಮ ಬರಹ</span></button>
-<button class="nav-btn" type="button" onclick="navGo('samparka')"><span data-edit>ಸಂಪರ್ಕ</span></button>
-<button class="nav-btn" type="button" onclick="googleLogin()"><span data-edit>🔑</span></button>
-</nav></header>
-<div id="home"><div class="hero">
-<div class="corner-photo-wrap" id="cornerWrap" onclick="pickCornerPhoto()"><img id="cornerPhoto" src="data:image/jpeg;base64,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" alt="ಶ್ರೀ ರಮಣ ಮಹರ್ಷಿ ಅವರ ಫೋಟೋ" style="display:block"><div id="cornerPhotoEmpty" class="corner-photo-empty"><span data-edit>Photo</span></div><button class="corner-del" type="button" onclick="event.stopPropagation();deleteCornerPhoto()">Delete Photo</button></div>
-<div class="star"><span data-edit>✦</span></div><h1><span data-edit>ಶ್ರೀ ರಮಣ ಮಹರ್ಷಿ</span></h1><p><span data-edit>ಅರುಣಾಚಲ ಶಿವ</span></p>
-</div></div>
-<input type="file" id="cornerFileInput" accept="image/*" style="display:none">
-<div id="edit-bar"><span data-edit>EDIT</span> <span id="idle-info"><span data-edit>15:00</span></span> <button onclick="saveAll()" style="background:#0A2A5E;color:#fff;padding:8px 20px;border:none;border-radius:15px;font-weight:bold;cursor:pointer"><span data-edit>save</span></button> <button onclick="exitEdit()" style="background:#fff;padding:8px 15px;border:none;border-radius:15px;cursor:pointer"><span data-edit>Done</span></button></div>
-<div class="editor"><p class="pill"><span data-edit>ಸಂಪಾದಕರು</span></p><h2><span data-edit>ವೆಬ್ ಪೇಜ್ ಸಂಪಾದಕರು : ಚಿನ್ವತ (ಸುನಿಲ್)</span></h2><p><span data-edit>Mail ID: sunilvodaidea@gmail.com</span></p></div>
-<footer><span data-edit>© 2026 ಚಿನ್ವತ ಶ್ರೀ ರಮಣ ಎಲ್ಲಾ ಹಕ್ಕುಗಳು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ</span></footer>
-<button id="float-save" type="button" onclick="saveAll()"><span data-edit>save</span></button>
-<input type="file" id="sheetFileInput" accept="image/*" style="display:none">
-<input type="file" id="postFileInput" accept="image/*" style="display:none">
-<div id="full-page">
-<div class="full-top"><b><span data-edit>✦ ಶ್ರೀ ರಮಣ ಮಹರ್ಷಿ</span><span id="edit-indicator"><span data-edit>EDIT ON</span></span></b><div><button class="edit-inside-btn" type="button" onclick="askPassword()"><span data-edit>Edit</span></button> <button class="back-btn" type="button" onclick="goBack()"><span data-edit>Back</span></button></div></div>
-<div class="full-title"><h1 id="sheet-title"><span data-edit>ನಿಮ್ಮ ಪೋಸ್ಟ್</span></h1><p><span data-edit>✦</span></p></div>
-<button id="addPostBtn" class="add-post-btn" type="button" onclick="addPost()">+ Add Post</button>
-<div id="posts-area"></div>
-<div id="photoWrap" class="sheet-photo-wrap"><img id="sheet-photo" src="" alt="" onclick="pickSheetPhoto()"><div id="sheet-photo-empty" class="sheet-photo-empty"><span data-edit></span></div><div class="sheet-photo-btns"><button class="sheet-photo-btn" type="button" onclick="pickSheetPhoto()"><span data-edit>Upload Photo</span></button> <button class="sheet-photo-btn del-photo-btn" type="button" onclick="deleteSheetPhoto()"><span data-edit>Delete Photo</span></button></div></div>
-<button id="typeBtn" class="type-hint-btn" type="button" onclick="focusTyping()"><span data-edit>ನಿಮ್ಮ ಬರಹ/ಪೋಸ್ಟ್</span></button>
-<div id="sheet-text" class="full-edit" contenteditable="true"></div>
-<div id="contact-block" style="display:none">
-<div class="contact-box" id="contactBox">
-<h3><span data-edit>📞 ಸಂಪರ್ಕಿಸಿ</span></h3>
-<a class="wa-btn" id="waLink" href="https://whatsapp.com/channel/0029Vb9rGruAu3aXQXS8kG1m" target="_blank" onclick="return handleLinkClick(event,this)"><span data-edit>WhatsApp</span></a>
-<div class="edit-link-label"><span data-edit>WhatsApp Link</span></div>
-<input class="edit-link-input" id="waInput" value="https://whatsapp.com/channel/0029Vb9rGruAu3aXQXS8kG1m" oninput="document.getElementById('waLink').href=this.value">
-<p class="contact-sub"><span data-edit>🌐 ನಮ್ಮ ಇತರೆ ವೆಬ್ ಪೇಜ್ ಗಳು</span></p>
-<a class="web-link" id="webLink1" href="https://adamsrobertkannada.vercel.app/" target="_blank" onclick="return handleLinkClick(event,this)"><span data-edit>🔗 Robert Adams - Web Page →</span></a>
-<div class="edit-link-label"><span data-edit>Web Page Link</span></div>
-<input class="edit-link-input" value="https://adamsrobertkannada.vercel.app/" oninput="document.getElementById('webLink1').href=this.value">
-<div class="mail-box">
-<div style="color:#F5D67A"><span data-edit>ತಿರುವಣ್ಣಾಮಲೆ ಶ್ರೀ ರಮಣ ಆಶ್ರಮ Guest House Booking</span></div>
-<div style="margin-top:10px"><span data-edit>Mail ID:</span> <span data-edit id="mailText">ashram@gururamana.org</span></div>
-<div class="edit-link-label"><span data-edit>Mail ID</span></div>
-<input class="edit-link-input" id="mailInput" value="ashram@gururamana.org" oninput="document.getElementById('mailText').innerText=this.value;updateGmail()">
-<a class="gmail-btn" id="gmailLink" href="https://mail.google.com/mail/?view=cm&fs=1&to=ashram@gururamana.org&su=Guest%20House%20Booking%20-%20Ramana%20Ashram" target="_blank" onclick="return handleLinkClick(event,this)"><span data-edit>📧 Google Gmail</span></a><br>
-<a class="site-pill" id="siteLink" href="https://www.gururamana.org" target="_blank" onclick="return handleLinkClick(event,this)"><span data-edit>https://www.gururamana.org</span></a><br>
-</div>
-<button onclick="deleteContact()" type="button" style="background:#ff4444;color:#fff;border:none;padding:10px 18px;border-radius:20px;margin-top:14px;cursor:pointer;display:none" id="delContactBtn"><span data-edit>Delete Contact Box</span></button>
-</div></div>
-<div class="full-save">
-<button id="addPostBtnBottom" class="add-post-btn-bottom" type="button" onclick="addPost()">+ Next Post - Add Page</button>
-<br><button class="save-btn" type="button" onclick="saveSheet()"><span data-edit>save</span></button><p id="sheet-msg" style="color:#90FF90"><span data-edit></span></p></div>
-</div>
-<script>
-let currentSheet='nimma';let titles={'nimma':'ನಿಮ್ಮ ಪೋಸ್ಟ್','samparka':'ಸಂಪರ್ಕ','bodhane':'ನಿಮ್ಮ ಬರಹ / ಪೋಸ್ಟ್ / ಫೋಟೋಸ್','jeevana':'ಜೀವನಚರಿತ್ರೆ','grantha':'ನೀವು ಓದಿದ ಪುಸ್ತಕ / ಗ್ರಂಥಗಳು','chitra':'ಚಿತ್ರಗಳು','video':'ವೀಡಿಯೋ ವೀಕ್ಷಿಸಿ'};
-let passStart=0;let passTimer=null;let passCount=null;let PASS_LIMIT=900;
-let currentPostIdx=-1;
-function isEditing(){return document.body.classList.contains('editing');}
-function isOpenSheet(key){if(!key)key=currentSheet;if(!key) return false;return key!=='samparka' && key!=='home';}
-function fmt(s){let m=Math.floor(s/60);let sec=s%60;return m+":"+(sec<10?"0"+sec:sec);}
-function fmtDateTime(d){let dd=new Date(d);let day=String(dd.getDate()).padStart(2,'0');let mo=String(dd.getMonth()+1).padStart(2,'0');let y=dd.getFullYear();let h=dd.getHours();let ap=h>=12?'PM':'AM';let hh=h%12||12;let mm=String(dd.getMinutes()).padStart(2,'0');return day+'-'+mo+'-'+y+', '+hh+':'+mm+' '+ap;}
-function escapeHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function resetPassTimerOnActivity(){if(!isEditing())return;startPassTimer();}
-function showAddBtns(){let show=(currentSheet==='nimma' && isEditing());document.getElementById('addPostBtn').style.display=show?'block':'none';document.getElementById('addPostBtnBottom').style.display=show?'block':'none';}
-function forceNormalView(){document.body.classList.remove('editing');let eb=document.getElementById('edit-bar');if(eb)eb.style.display='none';let fs=document.getElementById('float-save');if(fs)fs.style.display='none';let dc=document.getElementById('delContactBtn');if(dc)dc.style.display='none';showAddBtns();document.querySelectorAll('[data-edit]').forEach(e=>{if(e.closest('#sheet-title') && isOpenSheet()){e.contentEditable=true;}else{e.contentEditable=false;}});if(isOpenSheet()){document.getElementById('sheet-text').contentEditable=true;}else if(currentSheet==='samparka'){document.getElementById('sheet-text').contentEditable=false;}else{document.getElementById('sheet-text').contentEditable=true;}renderPosts();}
-function handleLinkClick(e,a){if(isEditing()){e.preventDefault();return false;}return true;}
-function navGo(key){if(isEditing()){return;}if(key=='home'){goHome();return;}openSheet(key);}
-function goBack(){if(isEditing())return;closeSheet();}
-function goHome(){if(isEditing())return;closeSheet();document.getElementById('home').scrollIntoView({behavior:'smooth'});}
-window.addEventListener('load',function(){forceNormalView();loadCornerPhoto();});
-document.addEventListener('input',function(e){resetPassTimerOnActivity();});
-document.addEventListener('paste',function(e){resetPassTimerOnActivity();});
-function loadCornerPhoto(){
-  let p = localStorage.getItem('cornerPhoto');
-  let img = document.getElementById('cornerPhoto');
-  let empty = document.getElementById('cornerPhotoEmpty');
-  // Keep the photo embedded in this HTML as the default; use an uploaded photo only if one exists.
-  if(p && img){ img.src = p; }
-  if(img && img.getAttribute('src')){ img.style.display='block'; if(empty) empty.style.display='none'; }
-  else { if(img) img.style.display='none'; if(empty) empty.style.display='flex'; }
-}
-function pickCornerPhoto(){if(!isEditing())return; document.getElementById('cornerFileInput').click(); }
-function deleteCornerPhoto(){ if(!isEditing()) return; if(!confirm('Photo Delete ಮಾಡಬೇಕಾ?')) return; try{ localStorage.removeItem('cornerPhoto'); }catch(e){} loadCornerPhoto(); }
-document.getElementById('cornerFileInput').addEventListener('change', function(e){
-  let f = e.target.files[0]; if(!f) return;
-  let r = new FileReader(); r.onload = function(){ try{ localStorage.setItem('cornerPhoto', r.result); }catch(err){} loadCornerPhoto(); }; r.readAsDataURL(f);
-});
-function startPassTimer(){passStart=Date.now();stopPassTimer();updatePassTimer();passCount=setInterval(updatePassTimer,1000);passTimer=setTimeout(()=>{autoLock();},PASS_LIMIT*1000);}
-function updatePassTimer(){let used=Math.floor((Date.now()-passStart)/1000);let left=PASS_LIMIT-used;if(left<0)left=0;let info=document.getElementById('idle-info');if(info)info.innerText=fmt(left);}
-function stopPassTimer(){clearTimeout(passTimer);clearInterval(passCount);}
-function enableEditMode(){ document.body.classList.add('editing'); let bar=document.getElementById('edit-bar'); if(bar) bar.style.display='block'; let fs=document.getElementById('float-save'); if(fs) fs.style.display='block'; let dc=document.getElementById('delContactBtn'); if(dc && currentSheet==='samparka') dc.style.display='inline-block'; enableTotalEdit(); startPassTimer(); }
-function enableTotalEdit(){document.querySelectorAll('[data-edit]').forEach(e=>{e.contentEditable=true;});document.getElementById('sheet-text').contentEditable=true;showAddBtns();renderPosts();}
-function autoLock(){if(!isEditing())return;saveAllSilent();forceNormalView();stopPassTimer();}
-function updateGmail(){let m=document.getElementById('mailInput').value.trim();document.getElementById('gmailLink').href="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(m)+"&su=Guest%20House%20Booking";}
-function deleteContact(){if(isEditing()){document.getElementById('contact-block').innerHTML='<p style="text-align:center;color:#F5D67A;padding:20px">Contact Box Removed.</p>';saveSheet();}}
-function focusTyping(){if(currentSheet==='samparka')return;if(currentSheet==='nimma'){let els=document.querySelectorAll('.post-text');if(els.length)els[els.length-1].focus();return;}let el=document.getElementById('sheet-text');el.focus();let r=document.createRange();r.selectNodeContents(el);r.collapse(false);let s=window.getSelection();s.removeAllRanges();s.addRange(r);el.scrollIntoView({behavior:'smooth',block:'center'});}
-let cachedPosts = [];
-function getPosts(){ return cachedPosts; }
-function savePosts(){try{let els=document.querySelectorAll('.post-text');let ps=getPosts();els.forEach((el,i)=>{if(ps[i])ps[i].text=el.innerHTML;});localStorage.setItem('posts',JSON.stringify(getPosts()));savePostsDirect(getPosts());}catch(e){}}
-function savePostsDirect(posts){
-  // Save only the supplied posts. Never create an automatic blank post.
-  try{if(typeof db!=='undefined' && db){return db.collection('site').doc('nimma-posts').set({posts:posts});}}catch(e){console.error('Post save failed:',e);}
-}
-function loadPostsFromFirebase(){
-  try{if(typeof db!=='undefined' && db){
-    db.collection('site').doc('nimma-posts').onSnapshot(function(doc){
-      try{var d=(doc && doc.exists)?doc.data():null;cachedPosts=(d && Array.isArray(d.posts))?d.posts:[];renderPosts();}
-      catch(e){console.error('Post load failed:',e);}
-    },function(error){console.error('Post listener failed:',error);});
-  }}catch(e){console.error('Firebase listener setup failed:',e);}
-}
-function renderPosts(){let area=document.getElementById('posts-area');if(!area)return;let posts=getPosts();if(currentSheet!=='nimma'){area.innerHTML='';return;}
-area.innerHTML='';posts.forEach(function(p,i){let div=document.createElement('div');div.className='post-box';div.dataset.dt=p.dt;div.dataset.idx=i;
-let commentsHtml=(p.comments||[]).map(function(c){return '<div class="comment-item">'+escapeHtml(c.text)+'<small>'+fmtDateTime(c.dt)+'</small></div>';}).join('');
-div.innerHTML='<img class="post-img" src="'+(p.img||'')+'" style="display:'+(p.img?'block':'none')+'"><div class="post-btns"><button class="sheet-photo-btn" type="button" onclick="pickPostPhoto('+i+')">Upload Photo</button> <button class="del-post-photo-btn" type="button" onclick="deletePostPhoto('+i+')">Delete Photo</button> <button class="del-post-btn" type="button" onclick="deletePost('+i+')">Delete Post</button></div><div class="post-text" contenteditable="'+isEditing()+'">'+(p.text||'')+'</div><div class="post-date">'+fmtDateTime(p.dt)+'</div><div class="like-bar"><button class="like-btn '+(p.liked?'liked':'')+'" type="button" onclick="toggleLike('+i+',this)">'+(p.liked?'❤️ Liked':'🤍 Like')+'</button><span class="like-count">'+(p.likes||0)+' Likes</span><button class="comment-btn" type="button" onclick="focusComment('+i+')">💬 Comment ('+(p.comments||[]).length+')</button><button class="audio-btn" type="button" onclick="speakPost('+i+')">🔊 ಬರಹ ಕೇಳಿ</button><button class="audio-stop-btn" type="button" onclick="pausePostAudio()">⏸ Pause</button><button class="audio-stop-btn" type="button" onclick="stopPostAudio()">⏹ Stop</button><span class="audio-status" id="audio-status-'+i+'" aria-live="polite"></span></div><div class="comment-area"><div class="comment-list">'+commentsHtml+'</div><div class="comment-row"><input class="comment-input" id="comment-input-'+i+'" placeholder="Write a comment..." onkeydown="if(event.key===\'Enter\'){addComment('+i+')}"><button class="comment-post-btn" type="button" onclick="addComment('+i+')">Post</button></div></div>';
-area.appendChild(div);});}
+<body class="locked">
+<div class="topbar"><span><button id="loginBtn" onclick="toggleEdit()">🔑</button></span></div>
+<div class="main">
+<div class="left">
+<div class="editor-box"><div>ವೆಬ್ ಪೇಜ್ ಸಂಪಾದಕರು :</div><div style="font-weight:bold">ಚಿನ್ವತ</div><div style="font-size:14px;color:#1a4fc0">sunilvodaidea@gmail.com</div>
+<div class="my-photo-box" id="chinBox" onclick="pickPhoto('myphoto2')"><span class="add-txt">+</span><img id="preview2"></div><input type="file" id="myphoto2" accept="image/*" hidden></div></div>
+<div class="center"><h2>ರಾಬರ್ಟ್ ಆಡಮ್ಸ್ ಬರಹಗಳು</h2><div id="posts"></div><button class="plus-btn" onclick="addPost()">+ Add Page</button><div class="admin-stats" id="adminStats">Total Posts: 0 | Total Data Used: 0 KB</div><button class="dup-btn" onclick="findDup()">🔍 Duplicate Check ಮಾಡಿ</button></div>
+<div class="right"><div class="r-head">ರಾಬರ್ಟ್ ಆಡಮ್ಸ್</div>
+<div class="photo-box" id="robertBox" onclick="pickPhoto('myphoto')"><span class="add-txt">+</span><img id="preview"></div><input type="file" id="myphoto" accept="image/*" hidden>
+<div class="r-head">ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ</div>
+<table class="r-table"><tr><td>ಜನನ</td><td>ಜನವರಿ 21, 1928<br>ನ್ಯೂಯಾರ್ಕ್ ನಗರ, ಯು.ಎಸ್.</td></tr><tr><td>ಮರಣ</td><td>ಮಾರ್ಚ್ 2, 1997 (69)<br>ಸೆಡೋನಾ, ಅರಿಜೋನಾ</td></tr><tr><td>ಗುರು</td><td>ರಮಣ ಮಹರ್ಷಿ</td></tr></table></div></div>
 
-// Kannada text-to-speech for each post. Uses the browser's built-in speech engine.
-let activePostAudioIndex = -1;
-function getPostPlainText(postHtml){
-  let holder = document.createElement('div');
-  holder.innerHTML = postHtml || '';
-  holder.querySelectorAll('script,style').forEach(function(el){el.remove();});
-  return (holder.innerText || holder.textContent || '').replace(/\s+/g,' ').trim();
+<div class="modal" id="adminModal"><div class="modal-box"><input id="adminInput" placeholder=""><div class="modal-btns"><button class="btn-ok" onclick="checkAdmin()">OK</button><button class="btn-cancel" onclick="closeAdmin()">Cancel</button></div></div></div>
+
+<script>
+const EDITOR_MAIL="sunilvodaidea@gmail.com";
+let isEditing=false;
+let pendingPhoto=null;
+let isLoading=true;
+function fixMobileHeader(){
+  if(window.innerWidth>800) return;
+  var top=document.querySelector('.topbar');
+  var h=document.querySelector('.center h2');
+  if(!top||!h) return;
+  var th=top.offsetHeight;
+  h.style.top=th+'px';
+  document.documentElement.style.setProperty('--m-top',th+'px');
+  document.documentElement.style.setProperty('--m-head',(th+h.offsetHeight+12)+'px');
 }
-function setPostAudioStatus(index, message){
-  let status = document.getElementById('audio-status-' + index);
-  if(status) status.textContent = message;
+window.addEventListener('load',fixMobileHeader);
+window.addEventListener('resize',fixMobileHeader);
+function nowStr(){return new Date().toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});}
+function updateAdminStats(){
+  let posts=document.querySelectorAll('.post');
+  let totalKB=0;
+  posts.forEach(p=>{
+    let txt=p.querySelector('.new')?.innerHTML||"";
+    let img=p.querySelector('.post-photo img');
+    let cmts=""; p.querySelectorAll('.cmt-list div').forEach(c=>cmts+=c.textContent);
+    let size=(txt.length + cmts.length + (img?img.src.length:0));
+    totalKB += size/1024;
+  });
+  let el=document.getElementById('adminStats');
+  if(el) el.textContent="Total Posts: "+posts.length+" | Total Data Used: "+totalKB.toFixed(1)+" KB";
 }
-function speakPost(index){
+function findDup(){
+  let seen={}; let dup=0;
+  document.querySelectorAll('.post').forEach(p=>{
+    let t=(p.querySelector('.new')?.innerText||"").trim().substring(0,120);
+    p.style.border="1px solid #ddd";
+    if(t && seen[t]){ p.style.border="3px solid red"; seen[t].style.border="3px solid red"; dup++; }
+    else if(t) seen[t]=p;
+  });
+  alert(dup ? dup+" Duplicate ಸಿಕ್ತು! ಕೆಂಪು ಬಾರ್ಡರ್ ಇರೋದು ಡೂಪ್ಲಿಕೇಟ್!" : "ಡೂಪ್ಲಿಕೇಟ್ ಇಲ್ಲ ದೊರೆ! ಎಲ್ಲಾ ಬೇರೆ ಬೇರೆ!");
+}
+function savePhotos(){try{localStorage.setItem('robertPhoto',document.getElementById('preview').src);localStorage.setItem('chinPhoto',document.getElementById('preview2').src);}catch(e){}}
+function loadPhotos(){
+  let r=localStorage.getItem('robertPhoto'); if(r && r.length>100){let im=document.getElementById('preview'); im.src=r; document.getElementById('robertBox').classList.add('has-photo');}
+  let c=localStorage.getItem('chinPhoto'); if(c && c.length>100){let im=document.getElementById('preview2'); im.src=c; document.getElementById('chinBox').classList.add('has-photo');}
+}
+function savePosts(){
+  if(isLoading) return;
+  let arr=[]; document.querySelectorAll('.post').forEach(p=>{
+    let img=p.querySelector('.post-photo img');
+    arr.push({text:p.querySelector('.new').innerHTML,photo:img?img.src:"",date:p.querySelector('.post-date')?p.querySelector('.post-date').textContent:"",likes:parseInt(p.querySelector('.like-count')?.dataset.n||0),liked:p.querySelector('.like-btn')?.classList.contains('liked')||false,cmts:[...p.querySelectorAll('.cmt-list div')].map(x=>x.textContent)});
+  });
+  try{localStorage.setItem('robertPosts',JSON.stringify(arr));}catch(e){}
+  updateAdminStats();
+  if(window.db){
+    window.db.collection('robertPosts').get().then(async function(snap){
+      let dels=[]; snap.forEach(function(doc){ dels.push(doc.ref.delete()); });
+      await Promise.all(dels);
+      arr.forEach(function(d){ window.db.collection('robertPosts').add(d); });
+    }).catch(function(){});
+  }
+}
+function loadPosts(){
+  isLoading=true;
+  document.getElementById('posts').innerHTML = "";
+  if(!window.db){ loadLocalPosts(); return; }
+  window.db.collection('robertPosts').get().then(function(snap){
+    if(snap.empty){ createPost(null); isLoading=false; return; }
+    snap.forEach(function(doc){
+      createPost(doc.data());
+    });
+    updateAdminStats();
+    setTimeout(function(){isLoading=false; fixMobileHeader();},1000);
+  }).catch(function(){ loadLocalPosts(); });
+}
+function loadLocalPosts(){
+ let raw=localStorage.getItem('robertPosts');
+ document.getElementById('posts').innerHTML="";
+ if(raw){try{let arr=JSON.parse(raw); if(arr.length){arr.forEach(d=>createPost(d)); updateAdminStats(); setTimeout(function(){isLoading=false; fixMobileHeader();},1000); return;}}catch(e){}}
+ createPost(null); updateAdminStats(); setTimeout(function(){isLoading=false;},1000);
+}
+function createPost(data){
+  let d=data||{text:"",photo:"",date:"📅 "+nowStr(),likes:0,liked:false,cmts:[]};
+  let div=document.createElement('div'); div.className='post';
+  div.innerHTML='<div class="new" contenteditable="true"></div><div class="post-date"></div><div class="post-photo"></div><input type="file" accept="image/*" hidden class="post-file"><div class="like-row"><button class="like-btn" onclick="likeThis(this)">👍 Like</button><span class="like-count" data-n="0">0</span></div><div class="cmt-list"></div><div class="cmt-box"><input placeholder="Comment..."><button onclick="addCmt(this)">➤</button></div><div class="audio-row"><button type="button" onclick="speakPost(this)">🔊 ಬರಹ ಕೇಳಿ</button><button type="button" onclick="pausePostAudio()">⏸ Pause / Resume</button><button type="button" class="stop-audio" onclick="stopPostAudio()">⏹ Stop</button></div><div class="post-actions"><button onclick="pickPostPhoto(this)">📷 Add Photo</button><button onclick="removePostPhoto(this)">Delete Photo</button><button onclick="submitPost(this)">Submit Post</button><button class="del-post" onclick="deletePost(this)">Delete Post</button></div>';
+  div.querySelector('.new').innerHTML=d.text; div.querySelector('.post-date').textContent=d.date;
+  if(d.photo){let im=document.createElement('img'); im.src=d.photo; div.querySelector('.post-photo').appendChild(im);}
+  let lb=div.querySelector('.like-btn'); if(d.liked) lb.classList.add('liked');
+  let lc=div.querySelector('.like-count'); lc.dataset.n=d.likes; lc.textContent=d.likes;
+  let cl=div.querySelector('.cmt-list'); (d.cmts||[]).forEach(t=>{let x=document.createElement('div'); x.textContent=t; cl.appendChild(x);});
+  div.querySelector('.new').addEventListener('input',savePosts);
+  div.querySelector('.post-file').onchange=function(e){compressImage(e.target.files[0],function(url){let box=div.querySelector('.post-photo'); box.innerHTML=""; let im=document.createElement('img'); im.src=url; box.appendChild(im); savePosts();});};
+  document.getElementById('posts').appendChild(div);
+  return div;
+}
+
+/* Kannada text-to-speech: reads the text of the selected post only. */
+function speakPost(btn){
   if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
-    alert('ಈ Browser ನಲ್ಲಿ Audio ಓದುವ ಸೌಲಭ್ಯ ಲಭ್ಯವಿಲ್ಲ. Chrome ಅಥವಾ Edge ಬಳಸಿ.');
+    alert("ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ Audio ಓದುವ ಸೌಲಭ್ಯ ಲಭ್ಯವಿಲ್ಲ. Chrome ಅಥವಾ Edge ಬಳಸಿ ನೋಡಿ.");
     return;
   }
-  let posts = getPosts();
-  if(!posts[index]) return;
-  let text = getPostPlainText(posts[index].text);
-  if(!text){
-    alert('ಈ ಪೋಸ್ಟ್‌ನಲ್ಲಿ ಓದಲು ಬರಹ ಇಲ್ಲ.');
-    return;
-  }
+  let post=btn.closest('.post');
+  let text=(post.querySelector('.new')?.innerText||"").trim();
+  if(!text){alert("ಈ ಪೋಸ್ಟ್‌ನಲ್ಲಿ ಓದಲು ಬರಹ ಇಲ್ಲ.");return;}
   window.speechSynthesis.cancel();
-  activePostAudioIndex = index;
-  let utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'kn-IN';
-  utterance.rate = 0.9;
-  utterance.pitch = 1;
-  let voices = window.speechSynthesis.getVoices();
-  let kannadaVoice = voices.find(function(v){return /^kn([-_]|$)/i.test(v.lang);});
-  if(kannadaVoice) utterance.voice = kannadaVoice;
-  utterance.onstart = function(){setPostAudioStatus(index, '🔊 ಓದುತ್ತಿದೆ…');};
-  utterance.onend = function(){setPostAudioStatus(index, 'ಓದುವುದು ಮುಗಿದಿದೆ');};
-  utterance.onerror = function(){
-    setPostAudioStatus(index, 'Audio ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ');
-  };
+  let utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang='kn-IN';
+  utterance.rate=0.9;
+  utterance.pitch=1;
+  let voices=window.speechSynthesis.getVoices();
+  let kannadaVoice=voices.find(v=>v.lang && v.lang.toLowerCase().startsWith('kn'));
+  if(kannadaVoice) utterance.voice=kannadaVoice;
   window.speechSynthesis.speak(utterance);
 }
 function pausePostAudio(){
   if(!('speechSynthesis' in window)) return;
   if(window.speechSynthesis.speaking && !window.speechSynthesis.paused){
     window.speechSynthesis.pause();
-    if(activePostAudioIndex >= 0) setPostAudioStatus(activePostAudioIndex, '⏸ ನಿಲ್ಲಿಸಲಾಗಿದೆ');
-  } else if(window.speechSynthesis.paused){
+  }else if(window.speechSynthesis.paused){
     window.speechSynthesis.resume();
-    if(activePostAudioIndex >= 0) setPostAudioStatus(activePostAudioIndex, '🔊 ಮತ್ತೆ ಓದುತ್ತಿದೆ…');
+  }else{
+    alert("ಮೊದಲು 'ಬರಹ ಕೇಳಿ' ಆಯ್ಕೆ ಒತ್ತಿ.");
   }
 }
 function stopPostAudio(){
   if('speechSynthesis' in window) window.speechSynthesis.cancel();
-  if(activePostAudioIndex >= 0) setPostAudioStatus(activePostAudioIndex, 'ನಿಲ್ಲಿಸಲಾಗಿದೆ');
-  activePostAudioIndex = -1;
 }
 
-function toggleLike(i,btn){let posts=getPosts();if(!posts[i])return;if(posts[i].liked){posts[i].liked=false;posts[i].likes=Math.max(0,(posts[i].likes||0)-1);}else{posts[i].liked=true;posts[i].likes=(posts[i].likes||0)+1;}savePostsDirect(posts);renderPosts();}
-function focusComment(i){let inp=document.getElementById('comment-input-'+i);if(inp){inp.focus();inp.scrollIntoView({behavior:'smooth',block:'center'});}}
-function addComment(i){let inp=document.getElementById('comment-input-'+i);if(!inp)return;let txt=inp.value.trim();if(!txt)return;let posts=getPosts();if(!posts[i])return;posts[i].comments.push({text:txt,dt:new Date().toISOString()});savePostsDirect(posts);renderPosts();}
-let addPostInProgress=false;
-async function addPost(){
-  if(!isEditing() || currentSheet!=='nimma' || addPostInProgress)return;
-  if(typeof db==='undefined' || !db){alert('Firebase ಸಂಪರ್ಕ ಲಭ್ಯವಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.');return;}
-  addPostInProgress=true;
-  let buttons=[document.getElementById('addPostBtn'),document.getElementById('addPostBtnBottom')].filter(Boolean);
-  buttons.forEach(function(b){b.disabled=true;b.dataset.oldText=b.textContent;b.textContent='ಸೇರಿಸಲಾಗುತ್ತಿದೆ…';});
-  // Create one stable ID and use a Firestore transaction so a repeated click/retry
-  // cannot append the same new post twice.
-  let postId=(window.crypto && crypto.randomUUID)?crypto.randomUUID():('p-'+Date.now()+'-'+Math.random().toString(36).slice(2));
-  let newPost={id:postId,img:'',text:'',dt:new Date().toISOString(),likes:0,liked:false,comments:[]};
-  try{
-    let ref=db.collection('site').doc('nimma-posts');
-    let finalPosts=await db.runTransaction(async function(tx){
-      let snap=await tx.get(ref);
-      let data=snap.exists?snap.data():{};
-      let current=(data && Array.isArray(data.posts))?data.posts:[];
-      if(!current.some(function(p){return p && p.id===postId;}))current.push(newPost);
-      tx.set(ref,{posts:current});
-      return current;
-    });
-    cachedPosts=finalPosts;renderPosts();
-    setTimeout(function(){let els=document.querySelectorAll('.post-box');if(els.length)els[els.length-1].scrollIntoView({behavior:'smooth',block:'start'});let txts=document.querySelectorAll('.post-text');if(txts.length)txts[txts.length-1].focus();},150);
-  }catch(e){console.error('Add post failed:',e);alert('ಪೋಸ್ಟ್ ಸೇರಿಸಲಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.');}
-  finally{addPostInProgress=false;buttons.forEach(function(b){b.disabled=false;b.textContent=b.dataset.oldText||'+ Add Post';});}
+function deletePost(btn){
+  if(!isEditing){openAdmin();return;}
+  if(!confirm("Delete Post ಮಾಡಲಾ?"))return; btn.closest('.post').remove(); savePosts();
 }
-function deletePost(i){if(!isEditing())return;if(!confirm('ಈ Post Delete ಮಾಡಬೇಕಾ?')) return;let posts=getPosts();posts.splice(i,1);savePostsDirect(posts);renderPosts();}
-function deletePostPhoto(i){if(!isEditing())return;if(!confirm('ಈ Photo Delete ಮಾಡಬೇಕಾ?')) return;let posts=getPosts();if(posts[i]){posts[i].img='';savePostsDirect(posts);renderPosts();}}
-function pickPostPhoto(i){currentPostIdx=i;if(currentSheet==='samparka'&&!isEditing())return;let inp=document.getElementById('postFileInput');inp.value='';inp.click();}
-document.getElementById('postFileInput').addEventListener('change',function(e){let f=e.target.files[0];if(!f||currentPostIdx<0)return;let r=new FileReader();r.onload=function(ev){let posts=getPosts();if(posts[currentPostIdx]){posts[currentPostIdx].img=ev.target.result;savePostsDirect(posts);renderPosts();}};r.readAsDataURL(f);e.target.value='';});
-function openSheet(key){currentSheet=key;try{let t=localStorage.getItem('sheet-title-'+key)||titles[key]||key;let st=document.querySelector('#sheet-title [data-edit]');if(st)st.innerText=t;else document.getElementById('sheet-title').innerText=t;}catch(err){document.getElementById('sheet-title').innerText=titles[key]||key;}let s='';try{s=localStorage.getItem('sheet-'+key)||'';}catch(err){s='';}document.getElementById('sheet-text').innerHTML=s;let open=isOpenSheet(key);document.getElementById('sheet-text').contentEditable=open;let titleEl=document.querySelector('#sheet-title [data-edit]');if(titleEl)titleEl.contentEditable=open||isEditing();document.getElementById('sheet-msg').innerHTML='';let isSam=key=='samparka';let isNimma=key=='nimma';document.getElementById('contact-block').style.display=isSam?'block':'none';document.getElementById('photoWrap').style.display=(isSam||isNimma)?'none':'block';document.getElementById('typeBtn').style.display=(isSam||isNimma)?'none':'block';document.getElementById('sheet-text').style.display=(isSam||isNimma)?'none':'block';document.getElementById('posts-area').style.display=isNimma?'block':'none';showAddBtns();if(isNimma)renderPosts();let saveBtn=document.querySelector('.full-save');if(saveBtn)saveBtn.style.display=isSam&&!isEditing()?'none':'block';loadSheetPhoto();let fp=document.getElementById('full-page');fp.classList.add('open');fp.style.display='flex';document.body.style.overflow='hidden';fp.scrollTop=0;}
-function closeSheet(){let fp=document.getElementById('full-page');fp.classList.remove('open');fp.style.display='none';document.body.style.overflow='';}
-function saveSheet(){if(currentSheet==='nimma'){savePosts();document.getElementById('sheet-msg').innerHTML='Saved';return;}if(currentSheet==='samparka'&&!isEditing())return;try{localStorage.setItem('sheet-'+currentSheet,document.getElementById('sheet-text').innerHTML);let st=document.querySelector('#sheet-title [data-edit]');localStorage.setItem('sheet-title-'+currentSheet,st?st.innerText:document.getElementById('sheet-title').innerText);if(isEditing())localStorage.setItem('contact-html',document.getElementById('contact-block').innerHTML);}catch(err){}document.getElementById('sheet-msg').innerHTML='Saved';}
-function loadSheetPhoto(){let d='';try{d=localStorage.getItem('sheet-photo-'+currentSheet)||'';}catch(err){d='';}let img=document.getElementById('sheet-photo');let empty=document.getElementById('sheet-photo-empty');if(d){img.src=d;img.style.display='block';empty.style.display='none';}else{img.src='';img.style.display='none';empty.style.display='block';}}
-function pickSheetPhoto(){if(!isEditing())return;let inp=document.getElementById('sheetFileInput');inp.value='';inp.click();}
-function deleteSheetPhoto(){if(!isEditing()) return;if(!confirm('Photo Delete ಮಾಡಬೇಕಾ?')) return;try{ localStorage.removeItem('sheet-photo-'+currentSheet); }catch(e){} loadSheetPhoto();}
-document.getElementById('sheetFileInput').addEventListener('change', function(e){
-  let f=e.target.files[0]; if(!f) return; if(!currentSheet) return;
-  let r=new FileReader(); r.onload=function(ev){ try{ localStorage.setItem('sheet-photo-'+currentSheet, ev.target.result); }catch(err){} loadSheetPhoto(); }; r.readAsDataURL(f); e.target.value='';
-});
-function exitEdit(){ try{ saveAllSilent(); stopPassTimer(); forceNormalView(); }catch(err){ forceNormalView(); } }
-function saveAllSilent(){let was=isEditing();savePosts();forceNormalView();try{localStorage.setItem('one-sheet-save',document.body.innerHTML);}catch(err){}if(was){enableEditMode();}}
-function saveAll(){let was=isEditing();savePosts();forceNormalView();try{localStorage.setItem('one-sheet-save',document.body.innerHTML);localStorage.setItem('contact-html',document.getElementById('contact-block').innerHTML);}catch(err){}if(was){enableEditMode();}}
-document.addEventListener('click',function(e){if(isEditing()){let b=e.target.closest('button');if(b&&!b.closest('#edit-bar')&&b.id!=='float-save'&&!b.classList.contains('edit-inside-btn')&&!b.classList.contains('back-btn')&&!b.classList.contains('sheet-photo-btn')&&!b.classList.contains('del-photo-btn')&&!b.classList.contains('corner-del')&&!b.classList.contains('del-post-photo-btn')&&!b.classList.contains('add-post-btn')&&!b.classList.contains('add-post-btn-bottom')&&!b.classList.contains('del-post-btn')&&!b.classList.contains('like-btn')&&!b.classList.contains('comment-btn')&&!b.classList.contains('comment-post-btn')&&!b.classList.contains('audio-btn')&&!b.classList.contains('audio-stop-btn')){e.stopPropagation();e.preventDefault();}}},true);
-forceNormalView();loadCornerPhoto();
-</script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script>
-const firebaseConfig = {
-  apiKey: "AIzaSyBsHc-KypMv0uOghhy71hBotZD6dZjqtog",
-  authDomain: "sri-ramana-kannada-website.firebaseapp.com",
-  projectId: "sri-ramana-kannada-website",
-  storageBucket: "sri-ramana-kannada-website.firebasestorage.app",
-  messagingSenderId: "200509926521",
-  appId: "1:200509926521:web:920cbeb9eecd0ba65a78a8"
-};
-if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-var db = firebase.firestore();
-loadPostsFromFirebase();
-async function askPassword(targetId){
-  let p = prompt("Admin Password :"); if(!p) return;
-  try{ await firebase.auth().signInWithEmailAndPassword("sunilvodaidea@gmail.com", p); }catch(e){ alert("Login Error: " + e.code + " - " + e.message); return; }
-  alert("Login Success ! ಈಗ Edit Open "); enableEditMode();
-  if(targetId){ let el = document.getElementById(targetId); if(el){ el.style.display='block'; el.scrollIntoView({behavior:'smooth'}); } }
+function submitPost(btn){
+  if(!isEditing){openAdmin();return;}
+  if(btn.dataset.done=="1"){ alert("ಈಗಾಗಲೇ Save ಆಗಿದೆ ದೊರೆ!"); return; }
+  btn.dataset.done="1";
+  btn.textContent="✅ Saved!";
+  btn.style.background="#0a7a3d";
+  btn.disabled=true;
+  savePosts();
+  alert("Post Saved!");
+  setTimeout(function(){ btn.disabled=false; btn.dataset.done=""; btn.textContent="Submit Post"; btn.style.background=""; },3000);
 }
-function openBaraha(){ askPassword('nimma-baraha'); }
-function openSamparka(){ askPassword('samparka'); }
-async function googleLogin(){
-try{ var provider = new firebase.auth.GoogleAuthProvider(); await firebase.auth().signInWithPopup(provider); alert("Login Success ! Edit Open "); enableEditMode(); } catch(e){ alert("Login Error: " + e.message); }
+function pickPostPhoto(btn){btn.closest('.post').querySelector('.post-file').click();}
+function removePostPhoto(btn){if(!confirm("Photo Delete ಮಾಡಲಾ?"))return; btn.closest('.post').querySelector('.post-photo').innerHTML=""; savePosts();}
+function addPost(){let el=createPost(null); savePosts(); el.scrollIntoView({behavior:'smooth'}); el.querySelector('.new').focus();}
+function likeThis(btn){let p=btn.closest('.post'); let lc=p.querySelector('.like-count'); let n=parseInt(lc.dataset.n||0); if(btn.classList.contains('liked')){btn.classList.remove('liked'); n--;}else{btn.classList.add('liked'); n++;} lc.dataset.n=n; lc.textContent=n; savePosts();}
+function addCmt(btn){let p=btn.closest('.post'); let inp=p.querySelector('.cmt-box input'); let v=inp.value.trim(); if(!v)return; let x=document.createElement('div'); x.textContent=v; p.querySelector('.cmt-list').appendChild(x); inp.value=""; savePosts();}
+function openAdmin(){
+  document.getElementById('adminInput').value="";
+  document.getElementById('adminModal').classList.add('open');
+  setTimeout(()=>document.getElementById('adminInput').focus(),100);
 }
+function toggleEdit(){
+  if(isEditing){ if(confirm("Logout ಮಾಡಲಾ?")) setLock(true); return;}
+  pendingPhoto=null; openAdmin();
+}
+function closeAdmin(){pendingPhoto=null; document.getElementById('adminModal').classList.remove('open');}
+function checkAdmin(){
+  let v=document.getElementById('adminInput').value.trim().toLowerCase();
+  if(v!==EDITOR_MAIL){alert("Wrong"); return;}
+  closeAdmin(); setLock(false);
+  if(pendingPhoto){let id=pendingPhoto; pendingPhoto=null; setTimeout(()=>document.getElementById(id).click(),100);}
+}
+function setLock(lock){isEditing=!lock; document.body.className=lock?"locked":"editing"; document.getElementById('loginBtn').innerText=lock?"🔑":"🔓"; document.getElementById('loginBtn').className=lock?"":"unlocked"; updateAdminStats();}
+function pickPhoto(id){
+  if(!isEditing){ pendingPhoto=id; openAdmin(); return; }
+  document.getElementById(id).click();
+}
+function compressImage(file,cb){if(!file)return; let r=new FileReader(); r.onload=function(e){let img=new Image(); img.onload=function(){let c=document.createElement('canvas'); let max=800; let w=img.width,h=img.height; if(w>max){h=h*max/w; w=max;} c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); cb(c.toDataURL('image/jpeg',0.82));}; img.src=e.target.result;}; r.readAsDataURL(file);}
+document.getElementById('myphoto').onchange=function(e){compressImage(e.target.files[0],function(url){let im=document.getElementById('preview'); im.src=url; document.getElementById('robertBox').classList.add('has-photo'); savePhotos();});};
+document.getElementById('myphoto2').onchange=function(e){compressImage(e.target.files[0],function(url){let im=document.getElementById('preview2'); im.src=url; document.getElementById('chinBox').classList.add('has-photo'); savePhotos();});};
+document.getElementById('adminInput').addEventListener('keydown',function(e){if(e.key==='Enter') checkAdmin();});
+loadPhotos(); loadPosts();
+  // --- FIREBASE START ---
+ var fb1=document.createElement('script'); fb1.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js'; document.head.appendChild(fb1);
+ fb1.onload=function(){
+  var fb2=document.createElement('script'); fb2.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'; document.head.appendChild(fb2);
+  fb2.onload=function(){
+   var firebaseConfig={apiKey:"AIzaSyAizg-jD6qSyn-OPcrmnDCR3hjvhHevLw",authDomain:"robert-adams-in-kannada.firebaseapp.com",projectId:"robert-adams-in-kannada",storageBucket:"robert-adams-in-kannada.firebasestorage.app",messagingSenderId:"813875619619",appId:"1:813875619619:web:acfa6e8c2840565eb60e96",measurementId:"G-L6ENESK2FB"};
+   firebase.initializeApp(firebaseConfig);
+   window.db=firebase.firestore();
+   console.log("Firebase Connected!");
+    setTimeout(function(){ loadPosts(); },800);
+  };
+ };
+ // --- FIREBASE END ---
 </script>
-
-<script>
-(function(){
-  function buildSinglePage(){
-    if(document.getElementById('single-layout')) return;
-    var home=document.getElementById('home'), full=document.getElementById('full-page');
-    if(!home || !full) return;
-    var layout=document.createElement('main'); layout.id='single-layout';
-    var left=document.createElement('aside'); left.id='single-left';
-    left.innerHTML='<div style="background:#f9e8a8;padding:9px;margin:-14px -8px 12px;font-weight:bold">ಸಂಪಾದಕರು</div><div style="font-weight:bold;line-height:1.7">ವೆಬ್ ಪೇಜ್ ಸಂಪಾದಕರು :<br>ಚಿನ್ವತ (ಸುನಿಲ್)</div><p style="overflow-wrap:anywhere;margin:10px 0 0">Mail ID: <a href="mailto:sunilvodaidea@gmail.com" style="color:#1a4fc0">sunilvodaidea@gmail.com</a></p>';
-    var center=document.createElement('section'); center.id='single-center';
-    var right=document.createElement('aside'); right.id='single-right';
-    right.innerHTML='<div class="r-head">ಶ್ರೀ ರಮಣ ಮಹರ್ಷಿ</div><div class="photo-box"></div><table class="r-table"><tr><td><b>ಜನನ</b></td><td>30 ಡಿಸೆಂಬರ್ 1879<br>ತಿರುಚುಳಿ, ತಮಿಳುನಾಡು</td></tr><tr><td><b>ಮಹಾಸಮಾಧಿ</b></td><td>14 ಏಪ್ರಿಲ್ 1950<br>ತಿರುವಣ್ಣಾಮಲೈ</td></tr><tr><td><b>ಆಶ್ರಮ</b></td><td>ಶ್ರೀ ರಮಣಾಶ್ರಮ, ಅರುಣಾಚಲ</td></tr></table>';
-    home.parentNode.insertBefore(layout,home); layout.appendChild(left); layout.appendChild(center); layout.appendChild(right); center.appendChild(home); center.appendChild(full);
-    var photo=document.getElementById('cornerWrap'), box=right.querySelector('.photo-box'); if(photo && box) box.appendChild(photo);
-    var copyright=document.createElement('footer'); copyright.id='single-copyright'; copyright.textContent='© 2026 ಚಿನ್ವತ ಶ್ರೀ ರಮಣ ಎಲ್ಲಾ ಹಕ್ಕುಗಳು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ'; copyright.style.cssText='display:block!important;text-align:center;padding:15px 8px;color:#666;font-size:13px;border-top:1px solid #eee;margin-top:12px'; center.appendChild(copyright);
-    var styleFix=document.createElement('style'); styleFix.textContent='#single-copyright{display:block!important}'; document.head.appendChild(styleFix);
-    currentSheet='nimma'; if(typeof renderPosts==='function') renderPosts();
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',buildSinglePage); else buildSinglePage();
-})();
-</script>
+</body>
 </html>
