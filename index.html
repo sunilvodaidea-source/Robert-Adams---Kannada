@@ -321,7 +321,11 @@ function compressImage(file,cb){if(!file)return; let r=new FileReader(); r.onloa
 document.getElementById('myphoto').onchange=function(e){compressImage(e.target.files[0],function(url){let im=document.getElementById('preview'); im.src=url; document.getElementById('robertBox').classList.add('has-photo'); savePhotos();});};
 document.getElementById('myphoto2').onchange=function(e){compressImage(e.target.files[0],function(url){let im=document.getElementById('preview2'); im.src=url; document.getElementById('chinBox').classList.add('has-photo'); savePhotos();});};
 document.getElementById('adminInput').addEventListener('keydown',function(e){if(e.key==='Enter') checkAdmin();});
-loadPhotos(); loadPosts();
+loadPhotos();
+
+if(!window.db){
+   loadLocalPosts();
+}
   // --- FIREBASE START ---
  var fb1=document.createElement('script'); fb1.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js'; document.head.appendChild(fb1);
  fb1.onload=function(){
