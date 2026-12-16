@@ -88,6 +88,7 @@ body.editing .dup-btn{display:block}
 
 <div class="modal" id="adminModal"><div class="modal-box"><input id="adminInput" placeholder=""><div class="modal-btns"><button class="btn-ok" onclick="checkAdmin()">OK</button><button class="btn-cancel" onclick="closeAdmin()">Cancel</button></div></div></div>
 
+<script src="https://unpkg.com/megajs@1.3.10/dist/main.browser-umd.js"></script>
 <script>
 const EDITOR_MAIL="sunilvodaidea@gmail.com";
 let isEditing=false;
@@ -172,7 +173,7 @@ function loadLocalPosts(){
 function createPost(data){
   let d=data||{text:"",photo:"",date:"📅 "+nowStr(),likes:0,liked:false,cmts:[]};
   let div=document.createElement('div'); div.className='post';
-  div.innerHTML='<div class="new" contenteditable="true"></div><div class="post-date"></div><div class="post-photo"></div><input type="file" accept="image/*" hidden class="post-file"><div class="like-row"><button class="like-btn" onclick="likeThis(this)">👍 Like</button><span class="like-count" data-n="0">0</span></div><div class="cmt-list"></div><div class="cmt-box"><input placeholder="Comment..."><button onclick="addCmt(this)">➤</button></div><div class="audio-row"><button type="button" onclick="speakPost(this)">🔊 ಬರಹ ಕೇಳಿ</button><button type="button" onclick="pausePostAudio()">⏸ Pause / Resume</button><button type="button" class="stop-audio" onclick="stopPostAudio()">⏹ Stop</button></div><div class="post-actions"><button onclick="pickPostPhoto(this)">📷 Add Photo</button><button onclick="removePostPhoto(this)">Delete Photo</button><button onclick="submitPost(this)">Submit Post</button><button class="del-post" onclick="deletePost(this)">Delete Post</button></div>';
+  div.innerHTML='<div class="new" contenteditable="true"></div><div class="post-date"></div><div class="post-photo"></div><input type="file" accept="image/*" hidden class="post-file"><div class="like-row"><button class="like-btn" onclick="likeThis(this)">👍 Like</button><span class="like-count" data-n="0">0</span></div><div class="cmt-list"></div><div class="cmt-box"><input placeholder="Comment..."><button onclick="addCmt(this)">➤</button></div><div class="audio-row"><button type="button" onclick="speakPost(this)">🔊 ಬರಹ ಕೇಳಿ</button><button type="button" onclick="pausePostAudio()">⏸ Pause / Resume</button><button type="button" class="stop-audio" onclick="stopPostAudio()">⏹ Stop</button></div><div class="post-actions"><button onclick="pickPostPhoto(this)">📷 Upload Photo</button><button onclick="addMegaLink(this)">🔗 Add Mega Link</button><button onclick="removePostPhoto(this)">Delete Photo</button><button onclick="submitPost(this)">Submit Post</button><button class="del-post" onclick="deletePost(this)">Delete Post</button></div>';
   div.querySelector('.new').innerHTML=d.text; div.querySelector('.post-date').textContent=d.date;
   if(d.photo){let im=document.createElement('img'); im.src=d.photo; div.querySelector('.post-photo').appendChild(im);}
   let lb=div.querySelector('.like-btn'); if(d.liked) lb.classList.add('liked');
@@ -233,6 +234,64 @@ function submitPost(btn){
   setTimeout(function(){ btn.disabled=false; btn.dataset.done=""; btn.textContent="Submit Post"; btn.style.background=""; },3000);
 }
 function pickPostPhoto(btn){btn.closest('.post').querySelector('.post-file').click();}
+async function addMegaLink(btn){
+  if(!isEditing){openAdmin();return;}
+  const post=btn.closest('.post');
+  const link=prompt("ಈ ಪೋಸ್ಟ್‌ನ ಫೋಟೋ MEGA link paste ಮಾಡಿ:");
+  if(!link)return;
+  if(!/^https?:\/\/(www\.)?mega\.nz\/(file|folder)\//i.test(link.trim())){
+    alert("ಸರಿಯಾದ MEGA file link ಹಾಕಿ.");
+    return;
+  }
+  if(!window.mega || !window.mega.File || !window.mega.File.fromURL){
+    alert("MEGA library ಲೋಡ್ ಆಗಿಲ್ಲ. ಪುಟವನ್ನು refresh ಮಾಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.");
+    return;
+  }
+  const oldText=btn.textContent;
+  btn.disabled=true;
+  btn.textContent="⏳ Loading...";
+  try{
+    const file=window.mega.File.fromURL(link.trim());
+    await new Promise((resolve,reject)=>{
+      file.loadAttributes(err=>err?reject(err):resolve());
+    });
+    const buffer=await new Promise((resolve,reject)=>{
+      file.downloadBuffer((err,data)=>err?reject(err):resolve(data));
+    });
+    const objectUrl=URL.createObjectURL(new Blob([buffer],{type:"image/jpeg"}));
+    await new Promise((resolve,reject)=>{
+      const img=new Image();
+      img.onload=()=>{
+        try{
+          const canvas=document.createElement("canvas");
+          const max=1000;
+          let w=img.naturalWidth,h=img.naturalHeight;
+          if(w>max||h>max){const scale=Math.min(max/w,max/h);w=Math.round(w*scale);h=Math.round(h*scale);}
+          canvas.width=w;canvas.height=h;
+          canvas.getContext("2d").drawImage(img,0,0,w,h);
+          const dataUrl=canvas.toDataURL("image/jpeg",0.78);
+          const box=post.querySelector(".post-photo");
+          box.innerHTML="";
+          const preview=document.createElement("img");
+          preview.src=dataUrl;
+          box.appendChild(preview);
+          savePosts();
+          URL.revokeObjectURL(objectUrl);
+          resolve();
+        }catch(e){URL.revokeObjectURL(objectUrl);reject(e);}
+      };
+      img.onerror=()=>{URL.revokeObjectURL(objectUrl);reject(new Error("ಈ MEGA link‌ನಲ್ಲಿರುವುದು image ಅಲ್ಲ."));};
+      img.src=objectUrl;
+    });
+    alert("MEGA ಫೋಟೋ ಈ ಪೋಸ್ಟ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ.");
+  }catch(err){
+    console.error("MEGA photo error:",err);
+    alert("MEGA ಫೋಟೋ ಲೋಡ್ ಆಗಲಿಲ್ಲ. Public file link ಸರಿಯಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.");
+  }finally{
+    btn.disabled=false;
+    btn.textContent=oldText;
+  }
+}
 function removePostPhoto(btn){if(!confirm("Photo Delete ಮಾಡಲಾ?"))return; btn.closest('.post').querySelector('.post-photo').innerHTML=""; savePosts();}
 function addPost(){let el=createPost(null); savePosts(); el.scrollIntoView({behavior:'smooth'}); el.querySelector('.new').focus();}
 function likeThis(btn){let p=btn.closest('.post'); let lc=p.querySelector('.like-count'); let n=parseInt(lc.dataset.n||0); if(btn.classList.contains('liked')){btn.classList.remove('liked'); n--;}else{btn.classList.add('liked'); n++;} lc.dataset.n=n; lc.textContent=n; savePosts();}
