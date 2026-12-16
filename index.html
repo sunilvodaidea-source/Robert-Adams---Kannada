@@ -179,7 +179,7 @@ function createPost(data){
   let lb=div.querySelector('.like-btn'); if(d.liked) lb.classList.add('liked');
   let lc=div.querySelector('.like-count'); lc.dataset.n=d.likes; lc.textContent=d.likes;
   let cl=div.querySelector('.cmt-list'); (d.cmts||[]).forEach(t=>{let x=document.createElement('div'); x.textContent=t; cl.appendChild(x);});
-  div.querySelector('.new').addEventListener('input',savePosts);
+  // div.querySelector('.new').addEventListener('input',savePosts);
   div.querySelector('.post-file').onchange=function(e){compressImage(e.target.files[0],function(url){let box=div.querySelector('.post-photo'); box.innerHTML=""; let im=document.createElement('img'); im.src=url; box.appendChild(im); savePosts();});};
   document.getElementById('posts').appendChild(div);
   return div;
