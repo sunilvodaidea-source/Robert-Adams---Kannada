@@ -135,21 +135,56 @@ function loadPhotos(){
   let r=localStorage.getItem('robertPhoto'); if(r && r.length>100){let im=document.getElementById('preview'); im.src=r; document.getElementById('robertBox').classList.add('has-photo');}
   let c=localStorage.getItem('chinPhoto'); if(c && c.length>100){let im=document.getElementById('preview2'); im.src=c; document.getElementById('chinBox').classList.add('has-photo');}
 }
-function savePosts(){
+async function savePosts(){
+
   if(isLoading) return;
-  let arr=[]; document.querySelectorAll('.post').forEach(p=>{
-    let img=p.querySelector('.post-photo img');
-    arr.push({text:p.querySelector('.new').innerHTML,photo:img?img.src:"",date:p.querySelector('.post-date')?p.querySelector('.post-date').textContent:"",likes:parseInt(p.querySelector('.like-count')?.dataset.n||0),liked:p.querySelector('.like-btn')?.classList.contains('liked')||false,cmts:[...p.querySelectorAll('.cmt-list div')].map(x=>x.textContent)});
-  });
-  try{localStorage.setItem('robertPosts',JSON.stringify(arr));}catch(e){}
-  updateAdminStats();
-  if(window.db){
-    window.db.collection('robertPosts').get().then(async function(snap){
-      let dels=[]; snap.forEach(function(doc){ dels.push(doc.ref.delete()); });
+  if(isSaving) return;
+
+  isSaving = true;
+
+  try {
+
+    let arr=[];
+
+    document.querySelectorAll('.post').forEach(p=>{
+      let img=p.querySelector('.post-photo img');
+
+      arr.push({
+        text:p.querySelector('.new').innerHTML,
+        photo:img?img.src:"",
+        date:p.querySelector('.post-date')?.textContent || "",
+        likes:parseInt(p.querySelector('.like-count')?.dataset.n || 0),
+        liked:p.querySelector('.like-btn')?.classList.contains('liked') || false,
+        cmts:[...p.querySelectorAll('.cmt-list div')].map(x=>x.textContent)
+      });
+    });
+
+    localStorage.setItem('robertPosts',JSON.stringify(arr));
+
+    updateAdminStats();
+
+    if(window.db){
+
+      let snap = await window.db.collection('robertPosts').get();
+
+      let dels=[];
+
+      snap.forEach(doc=>{
+        dels.push(doc.ref.delete());
+      });
+
       await Promise.all(dels);
-      arr.forEach(function(d){ window.db.collection('robertPosts').add(d); });
-    }).catch(function(){});
+
+      for(const d of arr){
+        await window.db.collection('robertPosts').add(d);
+      }
+    }
+
+  } catch(e){
+    console.log(e);
   }
+
+  isSaving = false;
 }
 function loadPosts(){
   isLoading=true;
