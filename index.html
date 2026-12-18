@@ -86,6 +86,13 @@ body.locked .plus-btn{display:none}
 body.editing .admin-stats{display:block}
 .dup-btn{display:none;width:100%;padding:10px;background:#ff9800;color:#fff;border:0;border-radius:10px;font-weight:bold;cursor:pointer;margin:5px auto;font-size:14px}
 body.editing .dup-btn{display:block}
+/* SLAVE page: MASTER posts are displayed read-only */
+body.master-mirror .plus-btn,
+body.master-mirror .admin-stats,
+body.master-mirror .dup-btn,
+body.master-mirror .post-actions,
+body.master-mirror .cmt-box{display:none !important}
+body.master-mirror .new{border:0;outline:none;cursor:default}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:999;align-items:center;justify-content:center}
 .modal.open{display:flex}
 .modal-box{background:#fff;width:90%;max-width:420px;padding:20px;border-radius:12px;text-align:center}
@@ -106,7 +113,7 @@ body.editing .dup-btn{display:block}
 }
 </style>
 </head>
-<body class="locked">
+<body class="locked master-mirror">
 <div class="topbar"><span><button id="loginBtn" onclick="toggleEdit()">🔑</button></span></div>
 <div class="main">
 <div class="left">
@@ -302,6 +309,56 @@ function loadLocalPosts(){
  createPost(null); updateAdminStats(); setTimeout(function(){isLoading=false;},1000);
 }
   
+// MASTER A -> SLAVE B: live, read-only post mirror.
+function renderMasterPosts(snapshot){
+  const postsBox=document.getElementById("posts");
+  if(!postsBox) return;
+  postsBox.innerHTML="";
+
+  if(snapshot.empty){
+    const empty=document.createElement("div");
+    empty.className="master-sync-note";
+    empty.textContent="ಇನ್ನೂ ಯಾವುದೇ ಬರಹ ಪ್ರಕಟವಾಗಿಲ್ಲ.";
+    postsBox.appendChild(empty);
+  }else{
+    snapshot.forEach(function(doc){
+      const post=createPost(doc.data(),doc.id);
+      const editor=post.querySelector(".new");
+      if(editor){
+        editor.contentEditable="false";
+        editor.setAttribute("aria-readonly","true");
+      }
+      // Do not allow SLAVE B to edit, upload, like, comment, or delete MASTER posts.
+      post.querySelector(".post-actions")?.remove();
+      post.querySelector(".cmt-box")?.remove();
+      post.querySelector(".like-btn")?.remove();
+    });
+  }
+
+  if(typeof updateAdminStats==="function") updateAdminStats();
+  isLoading=false;
+  if(typeof fixMobileHeader==="function") fixMobileHeader();
+  console.log("MASTER posts synced to SLAVE:",snapshot.size);
+}
+
+function startMasterPostSync(){
+  if(window.masterPostsUnsubscribe) return;
+  if(!window.masterDb){
+    console.error("MASTER Firebase database is not connected.");
+    return;
+  }
+  window.masterPostsUnsubscribe=window.masterDb.collection("robertPosts").onSnapshot(
+    renderMasterPosts,
+    function(error){
+      console.error("MASTER -> SLAVE sync error:",error);
+      const postsBox=document.getElementById("posts");
+      if(postsBox && !postsBox.children.length){
+        postsBox.textContent="MASTER ಬರಹಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. Console ನಲ್ಲಿ ದೋಷ ಪರಿಶೀಲಿಸಿ.";
+      }
+    }
+  );
+}
+
 async function loadPosts(){
   try{
     if(!window.db){
@@ -733,7 +790,7 @@ function openAdmin(){
       console.log("Admin:", user.email);
       console.log("UID:", user.uid);
 
-      loadPosts();
+      // Do not load SLAVE's own robertPosts; the MASTER live listener owns this list.
     })
     .catch(function(error){
       console.error("Login Error:", error);
@@ -792,7 +849,7 @@ async function checkAdmin(){
   }
 }
 
-function setLock(lock){isEditing=!lock; document.body.className=lock?"locked":"editing"; document.getElementById('loginBtn').innerText=lock?"🔑":"🔓"; document.getElementById('loginBtn').className=lock?"":"unlocked"; updateAdminStats();}
+function setLock(lock){isEditing=!lock; document.body.classList.toggle("locked",lock); document.body.classList.toggle("editing",!lock); document.body.classList.add("master-mirror"); document.getElementById('loginBtn').innerText=lock?"🔑":"🔓"; document.getElementById('loginBtn').className=lock?"":"unlocked"; updateAdminStats();}
 function pickPhoto(id){
   if(!isEditing){ pendingPhoto=id; openAdmin(); return; }
   document.getElementById(id).click();
@@ -841,7 +898,32 @@ if (!firebase.apps.length) {
 window.auth = firebase.auth();
 window.db = firebase.firestore();
 
-console.log("Firebase Connected!");
+// MASTER A Firebase config: secondary app, used only for public reads.
+var masterFirebaseConfig = {
+  apiKey: "AIzaSyAuMJiqUtPPnCMszraRP0Ur9BpAotLsxQw",
+  authDomain: "robert-adams-44eea.firebaseapp.com",
+  projectId: "robert-adams-44eea",
+  storageBucket: "robert-adams-44eea.firebasestorage.app",
+  messagingSenderId: "876496951627",
+  appId: "1:876496951627:web:c26446586741bcf8e7f0ce",
+  measurementId: "G-C6FHBG20WJ"
+};
+
+try {
+  var masterApp;
+  try {
+    masterApp = firebase.app("masterReadOnly");
+  } catch (e) {
+    masterApp = firebase.initializeApp(masterFirebaseConfig,"masterReadOnly");
+  }
+  window.masterDb = masterApp.firestore();
+  startMasterPostSync();
+  console.log("MASTER Firebase read-only connection ready!");
+} catch (masterError) {
+  console.error("MASTER Firebase connection error:",masterError);
+}
+
+console.log("SLAVE Firebase Connected!");
       window.checkRobertDuplicates = async function() {
   try {
     const snap = await window.db.collection("robertPosts").get();
@@ -906,11 +988,8 @@ window.auth.onAuthStateChanged(async function(user) {
 
     
 
-    if (typeof loadPosts === "function") {
-      await loadPosts();
-    } else {
-      console.error("loadPosts function not found!");
-    }
+    // MASTER posts are loaded by the public onSnapshot listener above.
+    // SLAVE sign-in remains available for the existing profile-photo editor only.
 
   } else {
     console.log("LOGIN USER: Not logged in");
